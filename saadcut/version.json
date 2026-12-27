@@ -1,13 +1,6 @@
 {
  "app": "SaadCut",
- "version": "2.3",
+ "version": "2.4",
  "date": "2026-12-27",
- "features": [
-  "themes",
-  "voice",
-  "effects",
-  "blur",
-  "captions",
-  "license-key"
- ]
+ "activation": "device-locked"
 }

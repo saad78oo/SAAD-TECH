@@ -100,17 +100,23 @@ footer{display:flex;justify-content:space-between;padding:6px 16px;border-top:1p
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
-<div id="licGate" style="position:fixed;inset:0;z-index:99999;background:radial-gradient(1200px 600px at 50% -200px,#2a1f0c,#060508 60%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,Segoe UI,sans-serif">
- <div style="width:min(420px,94vw);background:#15131b;border:1px solid #3c3447;border-radius:18px;padding:24px;text-align:center;color:#f4eee2">
+<div id="licGate" style="position:fixed;inset:0;z-index:99999;background:radial-gradient(1200px 600px at 50% -200px,#2a1f0c,#060508 60%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,Segoe UI,sans-serif;overflow:auto">
+ <div style="width:min(430px,94vw);background:#15131b;border:1px solid #3c3447;border-radius:18px;padding:24px;text-align:center;color:#f4eee2">
   <div style="font-size:30px">&#127916;</div>
-  <div style="font-weight:900;font-size:22px;margin:6px 0">Saad<span style="color:#f2c14e">Cut</span></div>
-  <div style="color:#b8aec2;font-size:13px;margin-bottom:16px">Bulk Video Editor &middot; SAAD TECH</div>
-  <div style="color:#f4eee2;font-size:13px;margin-bottom:8px">Shuru karne ke liye apni License Key daalo:</div>
-  <input id="licInp" placeholder="SAAD-XXXXX-XXXXX-XXXXX" style="width:100%;text-align:center;letter-spacing:1px;text-transform:uppercase;background:#1b1823;border:1px solid #3c3447;color:#fff;border-radius:10px;padding:12px;font-size:15px;font-weight:700">
+  <div style="font-weight:900;font-size:22px;margin:4px 0">Saad<span style="color:#f2c14e">Cut</span></div>
+  <div style="color:#b8aec2;font-size:12px;margin-bottom:14px">Bulk Video Editor &middot; SAAD TECH</div>
+  <div style="color:#f4eee2;font-size:12px;margin-bottom:6px">Is device ki ID (ye SAAD TECH ko bhejo):</div>
+  <div id="devBox" style="font-family:ui-monospace,Consolas,monospace;font-size:18px;font-weight:800;letter-spacing:2px;color:#f2c14e;background:#0f0d14;border:1px solid #3c3447;border-radius:10px;padding:12px">&mdash;</div>
+  <div style="display:flex;gap:8px;margin-top:8px">
+   <button id="devCopy" style="flex:1;background:#1b1823;color:#f4eee2;border:1px solid #3c3447;border-radius:10px;padding:10px;font-weight:700;cursor:pointer">&#128203; Copy ID</button>
+   <a id="waSend" target="_blank" style="flex:1;background:#25d366;color:#05210f;border-radius:10px;padding:10px;font-weight:800;text-decoration:none">&#128994; WhatsApp</a>
+  </div>
+  <div style="height:1px;background:#3c3447;margin:16px 0"></div>
+  <div style="color:#f4eee2;font-size:12px;margin-bottom:6px">Jo Activation Key mile woh daalo:</div>
+  <input id="licInp" placeholder="SAAD-XXXXX-XXXXX" style="width:100%;text-align:center;letter-spacing:1px;text-transform:uppercase;background:#1b1823;border:1px solid #3c3447;color:#fff;border-radius:10px;padding:12px;font-size:15px;font-weight:700">
   <div id="licErr" style="color:#ff7a5c;font-size:12px;height:16px;margin:6px 0"></div>
   <button id="licBtn" style="width:100%;background:linear-gradient(135deg,#fff0b3,#f2c14e,#b9862e);color:#1a1205;border:0;border-radius:10px;padding:12px;font-weight:900;font-size:15px;cursor:pointer">&#128275; Activate</button>
-  <a href="https://wa.me/923053814733" target="_blank" style="display:block;margin-top:14px;color:#25d366;font-size:13px;text-decoration:none;font-weight:700">&#128994; Key ke liye WhatsApp: +92 305 3814733</a>
-  <div style="color:#6b6280;font-size:11px;margin-top:10px">Powered by SAAD TECH</div>
+  <div style="color:#6b6280;font-size:11px;margin-top:10px">Key sirf isi device pe chalegi. Powered by SAAD TECH</div>
  </div>
 </div>
 <script>
@@ -118,11 +124,18 @@ footer{display:flex;justify-content:space-between;padding:6px 16px;border-top:1p
  function h32(s){var h=0x811c9dc5>>>0;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h>>>0}
  function enc(n,l){var s='';for(var i=0;i<l;i++){s=A[n&31]+s;n=Math.floor(n/32)}return s}
  var SALT='SAADCUT$2026#SaadTech';
- function sig(b){return enc(h32(SALT+b),5)}
- function ok(k){k=(k||'').toUpperCase().trim();var m=k.match(/^SAAD-([A-Z2-7]{5})-([A-Z2-7]{5})-([A-Z2-7]{5})$/);if(!m)return false;return sig(m[1]+m[2])===m[3]}
+ function norm(x){return (x||'').toUpperCase().replace(/[^A-Z2-7]/g,'')}
+ function keyFor(dev){dev=norm(dev);return 'SAAD-'+enc(h32(SALT+dev),5)+'-'+enc(h32(dev+SALT+'9'),5)}
+ var dev;try{dev=localStorage.getItem('saadcut_dev')}catch(e){}
+ if(!dev){dev='';for(var i=0;i<10;i++)dev+=A[Math.floor(Math.random()*32)];try{localStorage.setItem('saadcut_dev',dev)}catch(e){}}
+ window.SAADDEV=dev;
+ var disp=dev.slice(0,5)+'-'+dev.slice(5,10);
+ document.getElementById('devBox').textContent=disp;
+ document.getElementById('waSend').href='https://wa.me/923053814733?text='+encodeURIComponent('SaadCut Activation chahiye. Meri Device ID: '+disp);
+ document.getElementById('devCopy').onclick=function(){try{navigator.clipboard.writeText(disp)}catch(e){}this.textContent='\u2705 Copied';var b=this;setTimeout(function(){b.innerHTML='\uD83D\uDCCB Copy ID'},1500)};
  function unlock(){var g=document.getElementById('licGate');if(g&&g.parentNode)g.parentNode.removeChild(g)}
- try{if(ok(localStorage.getItem('saadcut_lic'))){unlock();return}}catch(e){}
- function tryKey(){var k=document.getElementById('licInp').value;if(ok(k)){try{localStorage.setItem('saadcut_lic',k.toUpperCase().trim())}catch(e){}unlock()}else{document.getElementById('licErr').textContent='Galat key. Dobara check karo ya WhatsApp karo.'}}
+ try{if(norm(localStorage.getItem('saadcut_lic'))===norm(keyFor(dev))){unlock();return}}catch(e){}
+ function tryKey(){var k=document.getElementById('licInp').value;if(norm(k)===norm(keyFor(dev))){try{localStorage.setItem('saadcut_lic',norm(k))}catch(e){}unlock()}else{document.getElementById('licErr').textContent='Galat key. Device ID bhej ke sahi key lo.'}}
  document.getElementById('licBtn').onclick=tryKey;
  document.getElementById('licInp').addEventListener('keydown',function(e){if(e.key==='Enter')tryKey()});
 })();
@@ -759,7 +772,7 @@ document.addEventListener('fullscreenchange',function(){var f=!!document.fullscr
 var dP=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dP=e;var b=document.getElementById('saadInstall');if(b)b.style.display='block'});
 window.addEventListener('appinstalled',function(){var b=document.getElementById('saadInstall');if(b)b.style.display='none'});
-document.getElementById('saadInstall').onclick=async function(){if(dP){dP.prompt();try{await dP.userChoice}catch(e){}dP=null;document.getElementById('saadInstall').style.display='none'}else{alert('Install karne ke liye:\n\nAndroid/Desktop Chrome: menu (3 dots) -> "Install app" / "Add to Home screen".\niPhone Safari: Share -> Add to Home Screen.')}};
+document.getElementById('saadInstall').onclick=async function(){if(dP){dP.prompt();try{await dP.userChoice}catch(e){}dP=null;document.getElementById('saadInstall').style.display='none'}else{alert('Install karne ke liye:\n\nAndroid/Desktop Chrome: menu (3 dots) -> "Install app".\niPhone Safari: Share -> Add to Home Screen.')}};
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(reg){
   reg.addEventListener('updatefound',function(){var nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',function(){if(nw.state==='installed'&&navigator.serviceWorker.controller){var u=document.createElement('div');u.textContent='New update aa gayi - tap to reload';u.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:#f2c14e;color:#1a1205;font-weight:800;padding:10px 16px;border-radius:10px;cursor:pointer;box-shadow:0 8px 24px #0008';u.onclick=function(){location.reload()};document.body.appendChild(u)}})});
 }).catch(function(){})})}
