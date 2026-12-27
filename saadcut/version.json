@@ -1,12 +1,6 @@
 {
  "app": "SaadCut",
- "version": "2.7",
+ "version": "2.8",
  "date": "2026-12-27",
- "activation": "none",
- "new": [
-  "overlay-drag-resize",
-  "timeline-layers",
-  "save-project",
-  "export-all"
- ]
+ "activation": "none"
 }
