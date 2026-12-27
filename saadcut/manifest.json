@@ -1,0 +1,31 @@
+{
+ "name": "SaadCut - Bulk Video Editor",
+ "short_name": "SaadCut",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#f2c14e",
+ "background_color": "#060508",
+ "description": "SAAD TECH bulk video editor - edit one, apply to all. Voice changer, filters, viral kit, HD export.",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
