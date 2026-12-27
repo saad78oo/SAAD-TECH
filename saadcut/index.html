@@ -287,7 +287,7 @@ footer{display:flex;justify-content:space-between;padding:6px 16px;border-top:1p
   </section>
 </main>
 
-<footer><span><span class="dot"></span>Ready · Browser render (WebM/MP4)</span><span id="fq">0 Queue Items</span><span id="fres">1080x1920 (9:16)</span><span>Saadix Studio v2.3 · Voice + FX + Themes</span></footer>
+<footer><span><span class="dot"></span>Ready · Browser render (WebM/MP4)</span><span id="fq">0 Queue Items</span><span id="fres">1080x1920 (9:16)</span><span>SaadCut v2.9 · Voice + FX + Timeline</span></footer>
 
 <div class="modal" id="exm"><div class="mbox">
   <h3>⚡ Bulk Export</h3><div class="sub" id="exInfo">Taiyar…</div>
@@ -449,7 +449,7 @@ $('seek').oninput=e=>seekTo(dur()*e.target.value/1000);
 function drawTimeline(){const tt=$('tt').children,d=dur()||1;
   tt[0].innerHTML=(S.mode==='dual'?(UQ[cur]?'<span class="clip" style="left:0;width:100%;background:#2e2412;color:#ffe3a1">⬆ '+UQ[cur].name+' / ⬇ '+(LQ[cur]?LQ[cur].name:'')+'</span>':''):(Q[cur]?'<span class="clip" style="left:0;width:100%;background:#2e2412;color:#ffe3a1">'+Q[cur].name+'</span>':''));
   tt[1].innerHTML=S.cmOn&&cmV.src&&S.mode==='single'?'<span class="clip" style="left:0;width:'+Math.min(100,(cmV.duration||d)/d*100)+'%;background:#2a2238;color:#9db6ff">👤 Commentary</span>':'';
-  tt[2].innerHTML=S.overlays.length?S.overlays.map(function(o,i){var ic={text:'🔤',img:'🖼',box:'▭',arrow:'➜'}[o.k]||'🧩';var nm=o.k==='text'?(o.text||'text'):(o.k==='img'?'Logo':o.k);return '<span class="clip olclip" data-i="'+i+'" style="position:relative;display:inline-flex;align-items:center;margin-right:4px;padding:0 8px;background:#3a2a10;color:#ffd98a;cursor:pointer;'+(i===olSel?'outline:2px solid var(--p);outline-offset:-2px;':'')+'">'+ic+' '+nm+'</span>'}).join(''):'';
+  tt[2].innerHTML=S.overlays.length?S.overlays.map(function(o,i){var ic={text:'🔤',img:'🖼',box:'▭',arrow:'➜'}[o.k]||'🧩';var nm=o.k==='text'?(o.text||'text'):(o.k==='img'?'Logo':o.k);if(o.a||o.b)nm+=' ('+(o.a||0)+'-'+(o.b||Math.round(d))+'s)';return '<span class="clip olclip" data-i="'+i+'" style="position:relative;display:inline-flex;align-items:center;margin-right:4px;padding:0 8px;background:#3a2a10;color:#ffd98a;cursor:pointer;'+(i===olSel?'outline:2px solid var(--p);outline-offset:-2px;':'')+'">'+ic+' '+nm+'</span>'}).join(''):'';
   Array.prototype.forEach.call(tt[2].querySelectorAll('.olclip'),function(s){s.onclick=function(){olSel=+s.dataset.i;var t=document.querySelector('[data-p=overlays]');if(t)t.click();renderOl();drawTimeline()}});
 }
 
@@ -472,6 +472,9 @@ function renderOl(){$('olList').innerHTML=S.overlays.length?'':'<div class="empt
   if(o.k==='img'){r('w','Width %',5,100);r('op','Opacity',10,100);r('blur','Shuru blur',0,40);r('blurE','Aakhri blur',0,40);r('blurD','Kitne sec baad',0,8);
     F.push('<div class="f"><label>🌫 Blur barhao (end tak)</label><div class="tg '+(o.banim?'on':'')+'" data-t="banim"></div></div>')}
   r('x','X %',0,100);r('y','Y %',0,100);
+  var _D=Math.max(1,Math.round(dur()||30));
+  F.push('<div class="f"><label>⏱ Kab aaye (start) <b>'+(o.a||0)+'s</b></label><input type="range" data-k="a" min="0" max="'+_D+'" value="'+(o.a||0)+'"></div>');
+  F.push('<div class="f"><label>⏱ Kab tak (end) <b>'+(o.b||_D)+'s</b></label><input type="range" data-k="b" min="0" max="'+_D+'" value="'+(o.b||_D)+'"></div>');
   if(o.color)F.push('<div class="f"><label>Rang</label><input type="color" data-k="color" value="'+o.color+'"></div>');
   if(o.k==='text')F.push('<div class="f"><label>Background box</label><div class="tg '+(o.box?'on':'')+'" data-t="box"></div></div>');
   if(o.k==='box')F.push('<div class="f"><label>Fill (bhara hua)</label><div class="tg '+(o.fill?'on':'')+'" data-t="fill"></div></div>');
@@ -529,7 +532,7 @@ function drawComm(W,H){
   const m=W*.03,pos=S.cmPos,x=pos.includes('l')?m:pos.includes('r')?W-tw-m:(W-tw)/2,y=pos[0]==='t'?m:H-th-m*(pos==='bc'?0:1);
   ctx.drawImage(kc,x,y,tw,th)}
 function drawOverlays(W,H,t,d){
-  S.overlays.forEach(o=>{const X=o.x/100*W,Y=o.y/100*H;ctx.save();
+  S.overlays.forEach(o=>{if((o.a&&t<o.a)||(o.b&&t>o.b)){return;}const X=o.x/100*W,Y=o.y/100*H;ctx.save();
     if(o.k==='text'){const fs=o.size*W/1080;ctx.font='900 '+fs+'px system-ui,Segoe UI,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';const tw=ctx.measureText(o.text).width;
       if(o.box){ctx.fillStyle='rgba(0,0,0,.65)';rrect(ctx,X-tw/2-fs*.4,Y-fs*.65,tw+fs*.8,fs*1.3,fs*.25);ctx.fill()}else{ctx.shadowColor='#000';ctx.shadowBlur=fs*.3}
       ctx.fillStyle=o.color;ctx.fillText(o.text,X,Y)}
@@ -764,7 +767,7 @@ function endDrag(e){if(_drag){_drag=null;try{cv.releasePointerCapture(e.pointerI
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
 
 /* ===== Update button ===== */
-var CURV='2.8';
+var CURV='2.9';
 $('updateBtn')&&($('updateBtn').onclick=function(){
   var self=this;
   if(location.protocol==='file:'){ window.open('https://github.com/saad78oo/SAAD-TECH/tree/main/saadcut','_blank'); toast('Latest download page khul rahi hai…'); return; }
