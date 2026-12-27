@@ -6,7 +6,7 @@
 <title>Saadix Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#060508;--panel:#0d0b10;--card:#16131b;--line:#2b2531;--p:#f2c14e;--p2:#b9862e;--txt:#f4eee2;--muted:#9d93a6;--r:#ff5a6e;--gold:linear-gradient(135deg,#fff0b3 0%,#f2c14e 45%,#b9862e 100%)}
+:root{--bg:#060508;--panel:#0d0b10;--card:#1b1823;--line:#3c3447;--p:#f2c14e;--p2:#b9862e;--txt:#f4eee2;--muted:#c2b9cc;--r:#ff5a6e;--gold:linear-gradient(135deg,#fff0b3 0%,#f2c14e 45%,#b9862e 100%)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);height:100vh;overflow:hidden;display:flex;flex-direction:column;font-size:13px}
 header{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
@@ -16,8 +16,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding:8px
 textarea{width:100%;min-height:90px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px;font-size:12px;font-family:inherit}
 .brand{font-size:21px!important;font-weight:800;letter-spacing:-.3px;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo small{letter-spacing:2.5px!important}
-.col,.prev,.tl{background:linear-gradient(180deg,rgba(26,22,32,.92),rgba(13,11,16,.92))!important;border:1px solid rgba(242,193,78,.14)!important;backdrop-filter:blur(10px)}
-.ch{border-bottom:1px solid rgba(242,193,78,.12)!important;background:linear-gradient(90deg,rgba(242,193,78,.06),transparent)}
+.col,.prev,.tl{background:#17141d!important;border:1px solid rgba(242,193,78,.34)!important}
+.ch{border-bottom:1px solid rgba(242,193,78,.3)!important;background:linear-gradient(90deg,rgba(242,193,78,.12),transparent)}
 .qi{transition:.15s}.qi:hover{border-color:rgba(242,193,78,.4);transform:translateY(-1px)}
 .tab.on{background:linear-gradient(180deg,rgba(242,193,78,.12),transparent)}
 .vbtn{background:linear-gradient(135deg,#ff3d77,#ff8a3d);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(255,61,119,.35)}
@@ -29,7 +29,7 @@ textarea{width:100%;min-height:90px;background:var(--card);border:1px solid var(
 .mode{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
 .mode div{padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:700;color:var(--muted)}.mode .on{background:var(--gold);color:#1a1205}
 .btn{border:0;border-radius:9px;padding:8px 13px;font-weight:800;cursor:pointer;background:var(--gold);color:#1a1205;font-size:12.5px;box-shadow:0 4px 14px rgba(242,193,78,.18)}
-body{background:radial-gradient(1200px 600px at 50% -200px,#2a1f0c 0%,#060508 60%)}
+body{background:radial-gradient(1200px 600px at 50% -200px,var(--glow,#2a1f0c) 0%,var(--bg) 60%)}
 header{background:linear-gradient(180deg,#141018,#0d0b10)!important;border-bottom:1px solid #3a2f18!important}
 .col,.prev,.tl{box-shadow:inset 0 1px 0 #ffffff08,0 8px 30px #0006}
 .logo b span.vipb{-webkit-background-clip:border-box;background-clip:border-box;color:#1a1205}.vipb{background:var(--gold);color:#1a1205;font-weight:900;font-size:10px;padding:3px 8px;border-radius:6px;letter-spacing:1px}
@@ -100,10 +100,38 @@ footer{display:flex;justify-content:space-between;padding:6px 16px;border-top:1p
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
+<div id="licGate" style="position:fixed;inset:0;z-index:99999;background:radial-gradient(1200px 600px at 50% -200px,#2a1f0c,#060508 60%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,Segoe UI,sans-serif">
+ <div style="width:min(420px,94vw);background:#15131b;border:1px solid #3c3447;border-radius:18px;padding:24px;text-align:center;color:#f4eee2">
+  <div style="font-size:30px">&#127916;</div>
+  <div style="font-weight:900;font-size:22px;margin:6px 0">Saad<span style="color:#f2c14e">Cut</span></div>
+  <div style="color:#b8aec2;font-size:13px;margin-bottom:16px">Bulk Video Editor &middot; SAAD TECH</div>
+  <div style="color:#f4eee2;font-size:13px;margin-bottom:8px">Shuru karne ke liye apni License Key daalo:</div>
+  <input id="licInp" placeholder="SAAD-XXXXX-XXXXX-XXXXX" style="width:100%;text-align:center;letter-spacing:1px;text-transform:uppercase;background:#1b1823;border:1px solid #3c3447;color:#fff;border-radius:10px;padding:12px;font-size:15px;font-weight:700">
+  <div id="licErr" style="color:#ff7a5c;font-size:12px;height:16px;margin:6px 0"></div>
+  <button id="licBtn" style="width:100%;background:linear-gradient(135deg,#fff0b3,#f2c14e,#b9862e);color:#1a1205;border:0;border-radius:10px;padding:12px;font-weight:900;font-size:15px;cursor:pointer">&#128275; Activate</button>
+  <a href="https://wa.me/923053814733" target="_blank" style="display:block;margin-top:14px;color:#25d366;font-size:13px;text-decoration:none;font-weight:700">&#128994; Key ke liye WhatsApp: +92 305 3814733</a>
+  <div style="color:#6b6280;font-size:11px;margin-top:10px">Powered by SAAD TECH</div>
+ </div>
+</div>
+<script>
+(function(){var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+ function h32(s){var h=0x811c9dc5>>>0;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h>>>0}
+ function enc(n,l){var s='';for(var i=0;i<l;i++){s=A[n&31]+s;n=Math.floor(n/32)}return s}
+ var SALT='SAADCUT$2026#SaadTech';
+ function sig(b){return enc(h32(SALT+b),5)}
+ function ok(k){k=(k||'').toUpperCase().trim();var m=k.match(/^SAAD-([A-Z2-7]{5})-([A-Z2-7]{5})-([A-Z2-7]{5})$/);if(!m)return false;return sig(m[1]+m[2])===m[3]}
+ function unlock(){var g=document.getElementById('licGate');if(g&&g.parentNode)g.parentNode.removeChild(g)}
+ try{if(ok(localStorage.getItem('saadcut_lic'))){unlock();return}}catch(e){}
+ function tryKey(){var k=document.getElementById('licInp').value;if(ok(k)){try{localStorage.setItem('saadcut_lic',k.toUpperCase().trim())}catch(e){}unlock()}else{document.getElementById('licErr').textContent='Galat key. Dobara check karo ya WhatsApp karo.'}}
+ document.getElementById('licBtn').onclick=tryKey;
+ document.getElementById('licInp').addEventListener('keydown',function(e){if(e.key==='Enter')tryKey()});
+})();
+</script>
+
 <header>
   <div class="logo"><svg width="38" height="38" viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b3"/><stop offset=".5" stop-color="#f2c14e"/><stop offset="1" stop-color="#9c6b1e"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="11" fill="#141018" stroke="url(#lg)" stroke-width="1.5"/><path d="M15 12 L29 20 L15 28 Z" fill="url(#lg)"/><circle cx="11" cy="20" r="2.2" fill="url(#lg)"/></svg><div><b class="brand">Saadix</b><small>STUDIO · BULK REELS</small></div></div>
   <div class="mode" id="mode"><div class="on" data-m="single">▣ Single Reel</div><div data-m="dual">☰ Dual Stack</div></div>
-  <div style="display:flex;gap:10px;align-items:center"><button class="vbtn" id="viralHdr">🚀 Viral Mode</button><span class="hdb" id="hdBadge">FULL HD 1080p</span><span class="muted" id="qcount" style="color:var(--muted)">0 videos queued</span><button class="btn" id="exportBtn" disabled>⚡ Export ▾</button></div>
+  <div style="display:flex;gap:10px;align-items:center"><select id="theme" title="Theme / Colour" style="width:135px"></select><span class="hdb" id="hdBadge">FULL HD 1080p</span><span class="muted" id="qcount" style="color:var(--muted)">0 videos queued</span><button class="btn" id="exportBtn" disabled>⚡ Export ▾</button></div>
   <div class="emenu" id="emenu"></div>
 </header>
 
@@ -166,7 +194,7 @@ footer{display:flex;justify-content:space-between;padding:6px 16px;border-top:1p
       <div class="tab" data-p="comm"><span>👤</span>Commentary</div>
       <div class="tab" data-p="overlays"><span>🧩</span>Overlays</div>
       <div class="tab" data-p="presets"><span>🔖</span>Presets</div>
-      <div class="tab" data-p="viral"><span>🔥</span>Viral &amp; HD</div>
+      <div class="tab" data-p="viral"><span>💬</span>Captions &amp; HD</div>
     </div>
     <div class="scroll">
       <div class="pane on" id="framing">
@@ -221,10 +249,10 @@ footer{display:flex;justify-content:space-between;padding:6px 16px;border-top:1p
       </div>
 
       <div class="pane" id="viral">
-        <div class="score"><div class="ring" id="vRing"><div id="vScore">0</div></div><div style="flex:1"><b style="font-size:14px">Viral Score</b><div class="tips" id="vTips"></div></div></div>
-        <button class="vbtn" style="width:100%;padding:12px;margin-bottom:6px" id="viralBtn">🚀 One-Click Viral Mode</button>
-        <label style="display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px;margin-bottom:14px"><input type="checkbox" id="viralAll" checked style="accent-color:#f2c14e"> Saari videos pe lagao</label>
-        <h3>🔥 Viral Kit</h3><div class="sub">Reel ko shuru se aakhir tak dekhwane wale tools</div>
+        
+        
+        
+        <h3>💬 Captions &amp; Text</h3><div class="sub">Hook title, captions/subtitles, end text — sab videos pe lagega</div>
         <div class="f"><label>Hook text (pehle seconds mein bada text)</label><input type="text" id="hook" placeholder="e.g. Aakhir tak dekhna 😱" maxlength="60"></div>
         <div class="f"><label>Hook kitni der <b id="hookSecV">3s</b></label><input type="range" id="hookSec" min="1" max="6" value="3"></div>
         <div class="f"><label>Hook rang</label><div class="row2"><input type="color" id="hookCol" value="#ffffff"><input type="color" id="hookBg" value="#ff2d55"></div></div>
@@ -242,7 +270,7 @@ footer{display:flex;justify-content:space-between;padding:6px 16px;border-top:1p
         <div class="f"><label>Bitrate (clarity) <b id="brV">12 Mbps</b></label><input type="range" id="br" min="4" max="30" value="12"></div>
         <div class="f"><label>Frame rate</label><div class="seg" id="fps"><div class="on" data-v="30">30 fps</div><div data-v="60">60 fps (smooth)</div></div></div>
         <div class="box sw"><div><b>✨ HD Enhance</b><div class="sub" style="margin:0">Sharpness + halka contrast aur colour boost</div></div><div class="tg on" id="hd"></div></div>
-        <div class="box"><b>✅ Viral checklist</b><div class="chk">• 9:16 size, 1080p (already set)<br>• Pehle 3 second mein hook<br>• 7–30 second ki reel sabse behtar chalti hai<br>• Captions zaroor — log bina awaaz dekhte hain<br>• Apna original content, ya jis ki ijazat ho<br>• Roz ek hi waqt pe post karo</div></div>
+        <div class="box"><b>✅ Reel checklist</b><div class="chk">• 9:16 size, 1080p (already set)<br>• Pehle 3 second mein hook<br>• 7–30 second ki reel sabse behtar chalti hai<br>• Captions zaroor — log bina awaaz dekhte hain<br>• Apna original content, ya jis ki ijazat ho<br>• Roz ek hi waqt pe post karo</div></div>
       </div>
 
       <div class="pane" id="effects">
@@ -287,7 +315,7 @@ footer{display:flex;justify-content:space-between;padding:6px 16px;border-top:1p
   </section>
 </main>
 
-<footer><span><span class="dot"></span>Ready · Browser render (WebM/MP4)</span><span id="fq">0 Queue Items</span><span id="fres">1080x1920 (9:16)</span><span>Saadix Studio v2.2 · Voice + FX</span></footer>
+<footer><span><span class="dot"></span>Ready · Browser render (WebM/MP4)</span><span id="fq">0 Queue Items</span><span id="fres">1080x1920 (9:16)</span><span>Saadix Studio v2.3 · Voice + FX + Themes</span></footer>
 
 <div class="modal" id="exm"><div class="mbox">
   <h3>⚡ Bulk Export</h3><div class="sub" id="exInfo">Taiyar…</div>
@@ -364,7 +392,7 @@ function viralScore(){const d=dur(),p=PLAT[S.plat]||{};let sc=0,t=[];
   add(S.hd,5,'HD Enhance','HD Enhance on karo');add(S.zoom,5,'Auto zoom','Auto zoom on karo');
   $('vScore').textContent=sc;const c=sc>=80?'#7ee2a8':sc>=50?'#f2c14e':'#ff7a5c';$('vRing').style.background='conic-gradient('+c+' '+(sc*3.6)+'deg,#2b2531 0)';$('vScore').style.color=c;
   $('vTips').innerHTML=t.join('<br>')}
-setInterval(viralScore,700);
+
 function viralMode(){
   if(!S.hook)S.hook='Aakhir tak dekhna 😱';if(!S.cta)S.cta='Follow karo aur dekhte raho 👉';
   if(!S.caps)S.caps='0-3 | Ye dekho kya hua 👀\n3-6 | Kisi ne socha bhi nahi tha\n6-9 | Comment mein batao 👇';
@@ -372,7 +400,7 @@ function viralMode(){
   const P=PLAT[S.plat];if(!P||P.r!=='9:16'){S.plat='fb_reel';}Object.assign(S,{ratio:'9:16',q:1080,br:14});
   syncUI();sizeCv();parseCaps();
   if($('viralAll').checked)applyTo('all');toast('🚀 Viral Mode lag gaya — hook, captions, progress bar, zoom, Full HD 9:16');viralScore()}
-$('viralBtn').onclick=viralMode;$('viralHdr').onclick=()=>{document.querySelector('[data-p=viral]').click();viralMode()};
+
 let CAPS=[];function tsec(x){x=x.trim();if(x.includes(':')){const[a,b]=x.split(':');return +a*60+ +b}return +x}
 function parseCaps(){CAPS=S.caps.split('\n').map(l=>{const m=l.match(/^\s*([\d:.]+)\s*-\s*([\d:.]+)\s*\|\s*(.+)$/);return m?{a:tsec(m[1]),b:tsec(m[2]),t:m[3].trim()}:null}).filter(Boolean)}
 
@@ -716,6 +744,13 @@ $('vxReset')&&($('vxReset').onclick=function(){S.vx={on:false,pit:0,rob:0,ech:0,
 function syncVoiceUI(){if(!$('vpit'))return;var v=S.vx;$('vxOn').classList.toggle('on',v.on);$('vxStat').textContent=v.on?'On':'Off';$('vpit').value=v.pit;$('vpitV').textContent=v.pit;$('vrob').value=v.rob;$('vrobV').textContent=v.rob+'%';$('vech').value=v.ech;$('vechV').textContent=v.ech+'%';$('vrev').value=v.rev;$('vrevV').textContent=v.rev+'%';$('vbas').value=v.bas;$('vbasV').textContent=v.bas;$('vtre').value=v.tre;$('vtreV').textContent=v.tre;$('vphone').classList.toggle('on',v.phone);renderVoicePresets()}
 
 renderLooks();renderVoicePresets();syncFx();syncVoiceUI();
+var THEMES={'Gold Pro':{bg:'#060508',panel:'#0d0b10',card:'#1b1823',line:'#3c3447',p:'#f2c14e',p2:'#b9862e',txt:'#f4eee2',muted:'#c2b9cc',glow:'#2a1f0c',gold:'linear-gradient(135deg,#fff0b3 0%,#f2c14e 45%,#b9862e 100%)'},
+'Royal Purple':{bg:'#0b0913',panel:'#120f1e',card:'#1a1628',line:'#352c4a',p:'#a877ff',p2:'#6b3fd4',txt:'#f1ecfa',muted:'#bcb2d2',glow:'#241653',gold:'linear-gradient(135deg,#d9c2ff 0%,#a877ff 45%,#6b3fd4 100%)'},
+'Ocean Blue':{bg:'#06101a',panel:'#0c1a28',card:'#132433',line:'#27405a',p:'#3aa0ff',p2:'#1d6fd0',txt:'#eaf2fb',muted:'#acc0d6',glow:'#0b2a4d',gold:'linear-gradient(135deg,#bfe3ff 0%,#3aa0ff 45%,#1d6fd0 100%)'},
+'Emerald':{bg:'#061310',panel:'#0b1f1a',card:'#122a24',line:'#234a40',p:'#2fd6a0',p2:'#17a07a',txt:'#e7faf3',muted:'#a9d4c6',glow:'#0b3d2f',gold:'linear-gradient(135deg,#b3ffe6 0%,#2fd6a0 45%,#17a07a 100%)'},
+'Graphite':{bg:'#0d0e10',panel:'#15171a',card:'#1d2024',line:'#343941',p:'#ff8a3d',p2:'#d1661e',txt:'#f0eee9',muted:'#b4b0a8',glow:'#241a12',gold:'linear-gradient(135deg,#ffd0a3 0%,#ff8a3d 45%,#d1661e 100%)'}};
+function applyTheme(n){var t=THEMES[n]||THEMES['Gold Pro'],r=document.documentElement.style;for(var k in t)r.setProperty('--'+k,t[k]);try{localStorage.setItem('saadcut_theme',n)}catch(e){}}
+(function(){var sel=document.getElementById('theme');if(!sel)return;sel.innerHTML=Object.keys(THEMES).map(function(n){return '<option>'+n+'</option>'}).join('');var sv='Gold Pro';try{sv=localStorage.getItem('saadcut_theme')||sv}catch(e){}sel.value=sv;applyTheme(sv);sel.onchange=function(e){applyTheme(e.target.value)}})();
 $('fs')&&($('fs').onclick=function(){var st=document.querySelector('.prev');if(!document.fullscreenElement){(st.requestFullscreen||st.webkitRequestFullscreen||function(){}).call(st)}else{(document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document)}});
 document.addEventListener('fullscreenchange',function(){var f=!!document.fullscreenElement;var st=document.querySelector('.prev');if(st){st.style.background=f?'#000':'';}});
 </script>
